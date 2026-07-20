@@ -1,0 +1,88 @@
+{
+  "identity": {
+    "full_name": "Donatus Sologidi",
+    "preferred_name": "Sologidi",
+    "email": "Donatussologidi121@gmail.com",
+    "phone": "+234 706 823 9599",
+    "location": "Lagos, Nigeria",
+    "linkedin": "https://www.linkedin.com/in/sologidi-donatus-144113115"
+  },
+  "targets": {
+    "countries": [
+      "United Kingdom",
+      "Canada",
+      "Ireland",
+      "Switzerland",
+      "United States"
+    ],
+    "roles": [
+      "Country Manager",
+      "Operations Manager",
+      "Customer Experience Manager",
+      "Product Operations Manager",
+      "AI Operations Manager"
+    ],
+    "industries": [
+      "Fintech",
+      "Cryptocurrency",
+      "Technology",
+      "Artificial Intelligence",
+      "SaaS",
+      "Financial Services"
+    ],
+    "visa_sponsorship_required": true
+  },
+  "professional_summary_facts": [
+    "Business operations leader with more than six years of progressive experience.",
+    "Experienced across fintech, cryptocurrency, financial services, betting operations, and oil and gas.",
+    "Led operational strategy, process improvement, regulatory compliance, risk management, KPI monitoring, budget control, and cross-functional teams."
+  ],
+  "experience": [
+    {
+      "employer": "Roqqu",
+      "title": "Country Manager, Ghana",
+      "start_date": "2023-09",
+      "end_date": "2026-07",
+      "achievements": [
+        "Supported a 25 percent expansion in client base.",
+        "Maintained zero enforcement actions across reporting periods.",
+        "Managed a 15-member cross-functional team."
+      ]
+    },
+    {
+      "employer": "Roqqu",
+      "title": "Customer Service Executive and Team Lead",
+      "start_date": "2021-12",
+      "end_date": "2023-09",
+      "achievements": [
+        "Led and mentored a 23-member customer service team.",
+        "Improved query resolution time and customer satisfaction across more than 70,000 annual interactions."
+      ]
+    },
+    {
+      "employer": "General Oil and Gas Limited",
+      "title": "Branch Manager",
+      "start_date": "2019-04",
+      "end_date": "2021-06",
+      "achievements": [
+        "Reduced operational risk by 70 percent."
+      ]
+    },
+    {
+      "employer": "BetKing Nigeria Limited",
+      "title": "Manager of Operations",
+      "start_date": "2018-09",
+      "end_date": "2020-02",
+      "achievements": [
+        "Managed a network of more than 900 agents.",
+        "Delivered training to 1,540 staff.",
+        "Reduced operational costs by 15 percent."
+      ]
+    }
+  ],
+  "never_claim": [
+    "Do not claim permanent work authorisation in any target country unless confirmed.",
+    "Do not invent experience, qualifications, metrics, tools, salaries, or certifications.",
+    "Do not present in-progress education as completed."
+  ]
+}
