@@ -1,7 +1,17 @@
 from datetime import datetime
-from sqlalchemy import Boolean, DateTime, ForeignKey, Integer, JSON, String, Text
+from sqlalchemy import (
+    Boolean,
+    DateTime,
+    ForeignKey,
+    Integer,
+    JSON,
+    String,
+    Text,
+    UniqueConstraint,
+)
 from sqlalchemy.orm import Mapped, mapped_column, relationship
 from app.database import Base
+
 
 class User(Base):
     __tablename__ = "users"
@@ -12,7 +22,10 @@ class User(Base):
     is_active: Mapped[bool] = mapped_column(Boolean, default=True)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
-    profile: Mapped["CareerProfile"] = relationship(back_populates="user", uselist=False)
+    profile: Mapped["CareerProfile"] = relationship(
+        back_populates="user", uselist=False
+    )
+
 
 class CareerProfile(Base):
     __tablename__ = "career_profiles"
@@ -22,6 +35,7 @@ class CareerProfile(Base):
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
     user: Mapped[User] = relationship(back_populates="profile")
+
 
 class Job(Base):
     __tablename__ = "jobs"
@@ -39,6 +53,7 @@ class Job(Base):
     posted_at: Mapped[datetime | None] = mapped_column(DateTime)
     discovered_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
+
 class JobMatch(Base):
     __tablename__ = "job_matches"
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -53,6 +68,9 @@ class JobMatch(Base):
     rationale: Mapped[str] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
 
+    __table_args__ = (UniqueConstraint("job_id", "user_id", name="uq_job_match_user"),)
+
+
 class Application(Base):
     __tablename__ = "applications"
     id: Mapped[int] = mapped_column(primary_key=True)
@@ -63,9 +81,17 @@ class Application(Base):
     tailored_cv_path: Mapped[str | None] = mapped_column(Text)
     cover_letter_path: Mapped[str | None] = mapped_column(Text)
     recruiter_message: Mapped[str | None] = mapped_column(Text)
+    recruiter_email: Mapped[str | None] = mapped_column(Text)
+    linkedin_message: Mapped[str | None] = mapped_column(Text)
+    short_introduction: Mapped[str | None] = mapped_column(Text)
     notes: Mapped[str | None] = mapped_column(Text)
     created_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=datetime.utcnow)
+
+    __table_args__ = (
+        UniqueConstraint("job_id", "user_id", name="uq_application_job_user"),
+    )
+
 
 class ActivityLog(Base):
     __tablename__ = "activity_logs"

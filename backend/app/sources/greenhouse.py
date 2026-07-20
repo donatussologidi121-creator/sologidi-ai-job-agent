@@ -10,11 +10,31 @@ import httpx
 from app.config import settings
 
 TARGET_COUNTRIES = {
-    "united kingdom": ["united kingdom", "uk", "england", "london", "manchester", "birmingham", "scotland", "wales"],
+    "united kingdom": [
+        "united kingdom",
+        "uk",
+        "england",
+        "london",
+        "manchester",
+        "birmingham",
+        "scotland",
+        "wales",
+    ],
     "canada": ["canada", "toronto", "vancouver", "montreal", "ottawa", "calgary"],
     "ireland": ["ireland", "dublin", "cork", "galway"],
     "switzerland": ["switzerland", "zurich", "geneva", "basel", "lausanne"],
-    "united states": ["united states", "usa", "u.s.", "new york", "california", "san francisco", "seattle", "texas", "remote - us", "remote, us"],
+    "united states": [
+        "united states",
+        "usa",
+        "u.s.",
+        "new york",
+        "california",
+        "san francisco",
+        "seattle",
+        "texas",
+        "remote - us",
+        "remote, us",
+    ],
 }
 
 TARGET_ROLE_TERMS = [
@@ -47,6 +67,7 @@ EXCLUDED_TERMS = [
     "junior operations assistant",
 ]
 
+
 def _clean_html(value: str | None) -> str:
     if not value:
         return ""
@@ -54,6 +75,7 @@ def _clean_html(value: str | None) -> str:
     value = re.sub(r"<[^>]+>", " ", value)
     value = re.sub(r"\s+", " ", value)
     return value.strip()
+
 
 def _detect_country(location: str) -> str | None:
     lower = location.lower()
@@ -64,12 +86,14 @@ def _detect_country(location: str) -> str | None:
         return "Remote"
     return None
 
+
 def _matches_role(title: str, description: str) -> bool:
     text = f"{title} {description}".lower()
     if any(term in text for term in EXCLUDED_TERMS):
         return False
     title_lower = title.lower()
     return any(term in title_lower for term in TARGET_ROLE_TERMS)
+
 
 async def fetch_board(board_token: str) -> list[dict[str, Any]]:
     url = f"https://boards-api.greenhouse.io/v1/boards/{board_token}/jobs"
@@ -100,24 +124,29 @@ async def fetch_board(board_token: str) -> list[dict[str, Any]]:
         posted_at = None
         if updated_at:
             try:
-                posted_at = datetime.fromisoformat(updated_at.replace("Z", "+00:00")).replace(tzinfo=None)
+                posted_at = datetime.fromisoformat(
+                    updated_at.replace("Z", "+00:00")
+                ).replace(tzinfo=None)
             except ValueError:
                 posted_at = None
 
-        jobs.append({
-            "external_id": str(item.get("id")),
-            "source": f"greenhouse:{board_token}",
-            "title": title,
-            "company": board_token.replace("-", " ").replace("_", " ").title(),
-            "location": location,
-            "country": country,
-            "url": str(item.get("absolute_url", "")).strip(),
-            "description": description,
-            "salary_text": None,
-            "sponsorship_text": _extract_sponsorship(description),
-            "posted_at": posted_at,
-        })
+        jobs.append(
+            {
+                "external_id": str(item.get("id")),
+                "source": f"greenhouse:{board_token}",
+                "title": title,
+                "company": board_token.replace("-", " ").replace("_", " ").title(),
+                "location": location,
+                "country": country,
+                "url": str(item.get("absolute_url", "")).strip(),
+                "description": description,
+                "salary_text": None,
+                "sponsorship_text": _extract_sponsorship(description),
+                "posted_at": posted_at,
+            }
+        )
     return jobs
+
 
 def _extract_sponsorship(description: str) -> str | None:
     lower = description.lower()
@@ -136,6 +165,7 @@ def _extract_sponsorship(description: str) -> str | None:
     ]
     hits = [term for term in terms if term in lower]
     return ", ".join(hits) if hits else None
+
 
 async def discover_greenhouse_jobs() -> dict[str, Any]:
     tokens = [

@@ -6,7 +6,7 @@ from app.api import auth, jobs, applications, profile, local
 
 Base.metadata.create_all(bind=engine)
 
-app = FastAPI(title="Sologidi AI Job Agent API", version="3.0.0")
+app = FastAPI(title="Sologidi AI Job Agent API", version="5.0.0")
 
 app.add_middleware(
     CORSMiddleware,
@@ -22,6 +22,7 @@ app.include_router(jobs.router)
 app.include_router(applications.router)
 app.include_router(local.router)
 
+
 @app.get("/health")
 def health():
-    return {"status": "ok", "version": "3.0.0"}
+    return {"status": "ok", "version": "5.0.0"}

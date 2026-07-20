@@ -14,7 +14,7 @@ try:
         user = User(
             email=email,
             full_name="Sologidi",
-            hashed_password=hash_password("ChangeMe123!")
+            hashed_password=hash_password("ChangeMe123!"),
         )
         db.add(user)
         db.commit()

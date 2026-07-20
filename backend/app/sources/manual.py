@@ -1,5 +1,6 @@
 from app.sources.base import JobSourceAdapter
 
+
 class ManualSource(JobSourceAdapter):
     name = "manual"
 
